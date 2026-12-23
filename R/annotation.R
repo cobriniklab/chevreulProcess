@@ -6,14 +6,15 @@
 #'
 #' @return a vector of transcripts
 #' @export
-#' @importFrom GenomicFeatures transcripts
 #'
 #' @examples
 #'
 #' genes_to_transcripts("NRL")
 genes_to_transcripts <- function(symbols) {
     
-        feature_table <- transcripts(EnsDb.Hsapiens.v86,
+        # loaded on first use, because the annotation is slow to load
+        feature_table <- ensembldb::transcripts(
+            EnsDb.Hsapiens.v86::EnsDb.Hsapiens.v86,
             columns = c("gene_name", "gene_biotype", "gene_id"),
             return.type = "DataFrame")
 

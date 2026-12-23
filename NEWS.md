@@ -1,3 +1,11 @@
+# chevreulProcess 1.7.2
+
+* The human annotation (EnsDb.Hsapiens.v86) is loaded only when it is needed,
+  so the package loads faster.
+* megadepth is now suggested rather than required. It is needed only to
+  convert bam files to bigwig.
+* Dropped the unused tidyr dependency.
+
 # chevreulProcess 1.7.1
 
 ## Changes that affect results

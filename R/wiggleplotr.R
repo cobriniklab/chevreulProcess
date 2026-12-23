@@ -8,10 +8,13 @@
 #' @return a path to a bigwig file sqlite database
 build_bigwig_db <- function(bam_files, 
                             bigwig_db = "~/.cache/chevreul/bw-files.db") {
+    if (!requireNamespace("megadepth", quietly = TRUE)) {
+        stop("Install 'megadepth' to convert bam files to bigwig.")
+    }
     bam_files <- normalizePath(bam_files)
 
     bigwigfiles <- map_chr(bam_files,
-                           ~ bam_to_bigwig(.x,
+                           ~ megadepth::bam_to_bigwig(.x,
                                            prefix = path_ext_remove(.x),
                                            overwrite = TRUE))
     
