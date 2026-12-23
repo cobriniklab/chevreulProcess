@@ -8,11 +8,7 @@ convert_human_sce_to_mouse <- function(object, ...) {
     new_rownames <- convert_symbols_by_species(
         src_genes = rownames(object), src_species = "human")
 
-    sce_slots <- c("counts", "data", "scale.data", "meta.features")
-
-    for (i in sce_slots) {
-        rownames(slot(object@experiments[["gene"]], i)) <- new_rownames
-    }
+    rownames(object) <- new_rownames
 
     return(object)
 }
@@ -26,6 +22,11 @@ convert_human_sce_to_mouse <- function(object, ...) {
 #'
 #'
 convert_symbols_by_species <- function(src_genes, src_species) {
+    data_env <- new.env(parent = emptyenv())
+    data("human_to_mouse_homologs", envir = data_env, 
+         package = "chevreulProcess")
+    human_to_mouse_homologs <- data_env[["human_to_mouse_homologs"]]
+
     if (src_species == "human") {
         dest_species <- "mouse"
 

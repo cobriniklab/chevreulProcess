@@ -9,17 +9,9 @@
 #' @return a SingleCellExperiment object
 #'
 subset_by_colData <- function(colData_path, object) {
-    upload_colData <- read.csv(colData_path, col.names = "sample_id") |>
-        filter(!is.na(sample_id) & !sample_id == "sample_id") |>
-        mutate(name = sample_id) |>
-        column_to_rownames("sample_id") |>
-        identity()
-
-    upload_cells <- rownames(upload_colData)
+    upload_cells <- read.csv(colData_path, header = FALSE)[[1]]
 
     object <- object[, colnames(object) %in% upload_cells]
-
-    colData(object) <- merge(colData(object), upload_colData, by = "row.names")
 
     return(object)
 }

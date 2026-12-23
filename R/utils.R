@@ -216,7 +216,7 @@ update_project_db <- function(
         bind_rows(projects_tbl) |>
         distinct(project_path, .keep_all = TRUE)
 
-    dbWriteTable(con, "projects_tbl", projects_tbl, overwrite = TRUE)
+    dbWriteTable(con, "projects_tbl", current_projects_tbl, overwrite = TRUE)
 
     dbDisconnect(con)
 }

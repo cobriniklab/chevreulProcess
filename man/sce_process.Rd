@@ -11,6 +11,7 @@ sce_process(
   reduction = "PCA",
   organism = "human",
   process = TRUE,
+  legacy_settings = FALSE,
   ...
 )
 }
@@ -26,6 +27,8 @@ sce_process(
 \item{organism}{Organism}
 
 \item{process}{whether to run dimensional reduction and clustering}
+
+\item{legacy_settings}{passed to sce_preprocess, currently without effect}
 
 \item{...}{extra parameters passed to internal functions}
 }
