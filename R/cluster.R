@@ -8,7 +8,7 @@
 #' @param resolution resolution
 #' @param diffex_scheme scheme for differential expression
 #' @param featureType gene or transcript
-#' @param tests t, wilcox, or bimod
+#' @param tests t, wilcox, or binom
 #' @export
 #' @examples 
 #' data("tiny_sce")
@@ -20,7 +20,7 @@
 #' @return a dataframe with differential expression information
 sce_de <- function(object, cluster1, cluster2, resolution = 0.2,
                           diffex_scheme = "louvain", featureType = "gene",
-                          tests = c("t", "wilcox", "bimod")) {
+                          tests = c("t", "wilcox", "binom")) {
 
     data_env <- new.env(parent = emptyenv())
     data("grch38", envir = data_env, package = "chevreulProcess")
@@ -65,7 +65,7 @@ sce_de <- function(object, cluster1, cluster2, resolution = 0.2,
                 left_join(grch38_tx2gene, by = "enstxp") |>
                 left_join(grch38, by = "ensgene")
             if ("summary.logFC" %in% colnames(de)) {
-                de <- mutate(de, avg_log2FC = log(exp(summary.logFC), 2))
+                de <- mutate(de, avg_log2FC = summary.logFC)
             }
             de <- select(de, any_of(de_cols))
         } else if (featureType == "gene") {
@@ -77,7 +77,7 @@ sce_de <- function(object, cluster1, cluster2, resolution = 0.2,
                 rownames_to_column("symbol") |>
                 left_join(grch38, by = "symbol")
             if ("summary.logFC" %in% colnames(de)) {
-                de <- mutate(de, avg_log2FC = log(exp(summary.logFC), 2))
+                de <- mutate(de, avg_log2FC = summary.logFC)
             }
             de <- select(de, any_of(de_cols))
         }
@@ -136,7 +136,7 @@ find_all_markers <- function(object,
             object <- sce_cluster(object, 
                                      resolution = seq(0.2, 1, by = 0.2))
         }
-        clusters <- get_colData(object)[, cluster_index]
+        clusters <- get_colData(object)[, cluster_index, drop = FALSE]
         cluster_levels <- map_int(clusters, ~ length(unique(.x)))
         cluster_levels <- cluster_levels[cluster_levels > 1]
         clusters <- select(clusters, one_of(names(cluster_levels)))

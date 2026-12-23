@@ -11,7 +11,7 @@ sce_de(
   resolution = 0.2,
   diffex_scheme = "louvain",
   featureType = "gene",
-  tests = c("t", "wilcox", "bimod")
+  tests = c("t", "wilcox", "binom")
 )
 }
 \arguments{
@@ -27,7 +27,7 @@ sce_de(
 
 \item{featureType}{gene or transcript}
 
-\item{tests}{t, wilcox, or bimod}
+\item{tests}{t, wilcox, or binom}
 }
 \value{
 a dataframe with differential expression information

@@ -63,7 +63,7 @@ transcripts_to_genes <- function(transcripts) {
 #' cell metadata column containing mitochondrial percentage
 #'
 add_percent_mito <- function(object, experiment = "gene") {
-    is.mito <- grepl("^MT-*", rownames(object))
+    is.mito <- grepl("^MT-", rownames(object), ignore.case = TRUE)
     object <- addPerCellQCMetrics(object, subsets = list(Mito = is.mito))
     return(object)
 }

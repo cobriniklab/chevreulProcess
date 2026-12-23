@@ -54,12 +54,12 @@ sce_integrate <- function(sce_list, resolution = seq(0.2, 1, by = 0.2),
 
     # annotate cell cycle scoring to objects
     if (annotate_cell_cycle) {
-        integrated_sce <- annotate_cell_cycle(integrated_sce, ...)
+        integrated_sce <- annotate_cell_cycle(integrated_sce)
     }
 
     # annotate mitochondrial percentage in object metadata
     if (annotate_percent_mito) {
-        integrated_sce <- add_percent_mito(integrated_sce, ...)
+        integrated_sce <- add_percent_mito(integrated_sce)
     }
 
     return(integrated_sce)
@@ -78,6 +78,7 @@ sce_integrate <- function(sce_list, resolution = seq(0.2, 1, by = 0.2),
 #' @param reduction Dimensional reduction object
 #' @param organism Organism
 #' @param process whether to run dimensional reduction and clustering
+#' @param legacy_settings passed to sce_preprocess, currently without effect
 #' @param ... extra parameters passed to internal functions
 #'
 #' @return a processed SingleCellExperiment object
@@ -88,14 +89,16 @@ sce_integrate <- function(sce_list, resolution = seq(0.2, 1, by = 0.2),
 #' 
 sce_process <- function(object, experiment = "gene", resolution = 0.6, 
                         reduction = "PCA", organism = "human", 
-                        process = TRUE, ...) {
+                        process = TRUE, legacy_settings = FALSE, ...) {
     
     if(!process) return(object)
     
-    object <- sce_preprocess(object, scale = TRUE, ...)
+    object <- sce_preprocess(object, scale = TRUE, 
+                             legacy_settings = legacy_settings, ...)
     for (experiment in altExpNames(object)) {
         altExp(object, experiment) <- 
-            sce_preprocess(altExp(object, experiment), scale = TRUE, ...)
+            sce_preprocess(altExp(object, experiment), scale = TRUE, 
+                           legacy_settings = legacy_settings, ...)
     }
     
     object <- sce_reduce_dimensions(object, ...)
@@ -106,10 +109,10 @@ sce_process <- function(object, experiment = "gene", resolution = 0.6,
     object <- find_all_markers(object, experiment = "gene")
 
     # annotate cell cycle scoring to objects
-    object <- annotate_cell_cycle(object, ...)
+    object <- annotate_cell_cycle(object)
 
     # annotate mitochondrial percentage in object metadata
-    object <- add_percent_mito(object, ...)
+    object <- add_percent_mito(object)
 
     return(object)
 }
